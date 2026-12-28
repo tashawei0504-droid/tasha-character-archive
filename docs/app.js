@@ -201,6 +201,7 @@
       el.bookSpread.classList.remove('book-open-enter');
       void el.bookSpread.offsetWidth;
       el.bookSpread.classList.add('book-open-enter');
+      triggerPageFlip('forward');
     } else {
       triggerPageFlip('backward');
     }
@@ -265,7 +266,7 @@
       el.bookSpread.classList.remove('book-open-enter');
       void el.bookSpread.offsetWidth;
       el.bookSpread.classList.add('book-open-enter');
-      renderCharacter('none');
+      renderCharacter('forward');
     } else {
       renderCharacter('forward');
     }
