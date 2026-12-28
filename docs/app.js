@@ -99,7 +99,7 @@
     flipTimer = setTimeout(() => {
       el.flipOverlay.setAttribute('hidden', '');
       el.flipOverlay.classList.remove('is-flipping-forward', 'is-flipping-backward');
-    }, 620);
+    }, 680);
   }
 
   function buildTocChapters() {
