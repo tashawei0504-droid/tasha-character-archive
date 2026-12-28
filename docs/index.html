@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Tasha 創作的 AI 對話世界觀與角色作品誌">
-  <title>TASHA / ROLEPLAY ARCHIVE — 世界觀手札</title>
+  <title>TASHA / ROLEPLAY ARCHIVE — 世界觀目錄</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
@@ -126,38 +126,100 @@
       font-family: "Gelasio", "Noto Serif TC", serif;
     }
     .journal-perspective {
-      perspective: 1600px;
+      perspective: 2000px;
+      transform-style: preserve-3d;
+    }
+    .book-open-enter {
+      animation: bookOpenIn 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: left center;
+    }
+    .cover-close-enter {
+      animation: coverCloseIn 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: left center;
+    }
+    @keyframes bookOpenIn {
+      0% { opacity: 0.45; transform: rotateY(-58deg) scale(0.96); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    @keyframes coverCloseIn {
+      0% { opacity: 0.6; transform: rotateY(28deg) scale(0.98); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    .flip-sheet {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      z-index: 20;
+    }
+    .flip-sheet-right {
+      right: 0;
+      transform-origin: left center;
+    }
+    .flip-sheet-left {
+      left: 0;
+      transform-origin: right center;
+    }
+    .flip-sheet-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-sheet-back {
+      transform: rotateY(180deg);
+    }
+    .is-flipping-forward {
+      animation: pageTurnForward 620ms cubic-bezier(0.26, 0.84, 0.32, 1) forwards;
+    }
+    .is-flipping-backward {
+      animation: pageTurnBackward 620ms cubic-bezier(0.26, 0.84, 0.32, 1) forwards;
+    }
+    @keyframes pageTurnForward {
+      0% { transform: rotateY(0deg); box-shadow: -4px 0 12px rgba(29, 28, 22, 0.08); }
+      50% { transform: rotateY(-90deg); box-shadow: -18px 0 28px rgba(29, 28, 22, 0.22); }
+      100% { transform: rotateY(-180deg); box-shadow: 0 0 0 rgba(29, 28, 22, 0); }
+    }
+    @keyframes pageTurnBackward {
+      0% { transform: rotateY(0deg); box-shadow: 4px 0 12px rgba(29, 28, 22, 0.08); }
+      50% { transform: rotateY(90deg); box-shadow: 18px 0 28px rgba(29, 28, 22, 0.22); }
+      100% { transform: rotateY(180deg); box-shadow: 0 0 0 rgba(29, 28, 22, 0); }
     }
     .page-flip-enter {
       animation: pageFlipIn 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       transform-origin: left center;
     }
     @keyframes pageFlipIn {
-      0% {
-        opacity: 0.35;
-        transform: rotateY(-18deg) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: rotateY(0deg) scale(1);
-      }
+      0% { opacity: 0.4; transform: rotateY(-14deg) scale(0.99); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
     }
-    .world-tab[aria-selected="true"] {
-      transform: translateX(6px);
-      box-shadow: 0 4px 12px rgba(29, 28, 22, 0.14);
+    .book-height {
+      min-height: 700px;
+    }
+    .cover-monogram {
+      font-size: 9.5rem;
+      line-height: 1;
     }
     @media (max-width: 1023px) {
-      .world-tab[aria-selected="true"] {
-        transform: translateY(-2px);
+      .book-height {
+        min-height: auto;
+      }
+      .cover-monogram {
+        font-size: 6rem;
+      }
+      .flip-sheet {
+        display: none !important;
       }
     }
-    dialog::backdrop {
-      background: rgba(29, 28, 22, 0.52);
-      backdrop-filter: blur(3px);
-    }
     @media (prefers-reduced-motion: reduce) {
-      .page-flip-enter {
-        animation: none;
+      .page-flip-enter,
+      .book-open-enter,
+      .cover-close-enter,
+      .is-flipping-forward,
+      .is-flipping-backward {
+        animation: none !important;
       }
     }
   </style>
@@ -168,7 +230,7 @@
     <!-- Top Navigation -->
     <header class="sticky top-0 z-30 bg-light-background/95 backdrop-blur border-b border-light-outline-variant">
       <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="#top" class="flex items-center gap-gutter-sm sm:gap-gutter-md group">
+        <a href="#top" id="brand-home-link" class="flex items-center gap-gutter-sm sm:gap-gutter-md group">
           <span class="w-8 h-8 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center font-display text-body-md transition-transform duration-state-change ease-state-change group-hover:scale-105">T</span>
           <span class="font-label text-label-sm text-light-on-surface tracking-widest uppercase">TASHA / ROLEPLAY ARCHIVE</span>
         </a>
@@ -184,75 +246,183 @@
     <main id="top" class="flex-1 bg-light-surface py-gutter-lg sm:py-gutter-xl">
       <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl flex flex-col gap-gutter-lg">
 
-        <!-- Breadcrumb & Journal Status Bar -->
+        <!-- Status Bar -->
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-          <button type="button" id="open-about-btn" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
-            <span class="font-label text-label-lg">關於作者 · Tasha</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button type="button" id="close-book-btn" hidden class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu_book</span>
+              <span class="font-label text-label-lg">合上書本 · 封面</span>
+            </button>
+            <button type="button" id="toc-back-btn" hidden class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">toc</span>
+              <span class="font-label text-label-lg">回到世界觀目錄</span>
+            </button>
+            <span id="cover-hint" class="font-label text-label-sm text-light-on-surface-variant uppercase">CLOSED EDITION · 點選翻開手札進入目錄</span>
+          </div>
           <div class="flex items-center gap-gutter-md">
-            <span class="font-label text-label-sm text-light-primary uppercase hidden sm:inline">FIELD JOURNAL · OPEN SPREAD</span>
-            <span id="page-indicator" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">PAGE 01 / 06</span>
+            <span class="font-label text-label-sm text-light-primary uppercase hidden sm:inline">TASHA FIELD JOURNAL</span>
+            <span id="page-indicator" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">COVER</span>
           </div>
         </div>
 
-        <!-- Mobile World Index Tabs -->
-        <nav aria-label="世界觀索引標籤（行動版）" class="flex lg:hidden flex-wrap gap-gutter-xs" id="mobile-world-tabs"></nav>
+        <!-- Mobile Index Tabs -->
+        <nav aria-label="世界觀索引標籤（行動版）" id="mobile-index-tabs" class="flex lg:hidden flex-wrap gap-gutter-xs"></nav>
 
-        <!-- Open Notebook Spread + Desktop Side Index Tabs -->
-        <div class="relative flex items-stretch">
+        <!-- Book + Desktop Side Index Tabs -->
+        <div class="relative flex items-stretch justify-center">
 
-          <!-- Hardcover Book Frame -->
-          <div class="flex-1 bg-band-sand border border-light-outline-variant rounded-lg p-gutter-sm sm:p-gutter-md shadow-md">
-            <div class="journal-perspective grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden relative">
+          <!-- STATE 1 (DEFAULT): Closed Hardcover Author Intro Cover -->
+          <div id="book-cover" class="w-full max-w-4xl book-height bg-band-sand border border-light-outline-variant rounded-r-lg rounded-l-sm shadow-md flex overflow-hidden page-flip-enter">
+            <div class="w-8 sm:w-10 bg-band-teal text-on-band-teal flex flex-col items-center justify-between py-gutter-xl border-r border-kingdom-gold/40 shrink-0" aria-hidden="true">
+              <span class="w-4 h-px bg-kingdom-gold/60"></span>
+              <span class="font-label text-label-sm text-kingdom-gold tracking-widest uppercase [writing-mode:vertical-rl]">TASHA ARCHIVE</span>
+              <span class="w-4 h-px bg-kingdom-gold/60"></span>
+            </div>
 
-              <!-- Left Page: World Overview (Facing Page) -->
-              <section aria-label="世界觀扉頁" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-background flex flex-col justify-between gap-gutter-lg relative">
+            <div class="flex-1 bg-light-background p-gutter-lg sm:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg sm:gap-gutter-xl items-center">
+              <div class="md:col-span-5 flex flex-col items-center justify-center gap-gutter-md">
+                <span class="font-display cover-monogram text-monogram-rose select-none">T.</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">VOL. 2026 · ROLEPLAY ARCHIVE</span>
+              </div>
+
+              <div class="md:col-span-7 flex flex-col items-start gap-gutter-md">
+                <span class="font-label text-label-sm text-light-primary uppercase">ABOUT THE CREATOR · 作者簡介</span>
+
+                <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+                  我喜歡讓角色<br>自己把事情弄複雜
+                </h1>
+
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  這裡收藏我創作的 AI 對話角色，以及他們各自所在的世界。對我來說，角色不是一張寫完就結束的設定表，而是一個會在對話裡持續生長的入口。
+                </p>
+
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  有些故事從信息素、契約與失控的慾望開始，有些故事藏在邊境村莊的日常、城市公寓的鄰居關係，或一次跨越前世今生的相遇之中。
+                </p>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant w-full flex flex-wrap items-center justify-between gap-gutter-md">
+                  <span class="font-label text-label-sm text-light-primary">翻開封面，查看世界觀目錄 →</span>
+                  <button type="button" id="open-toc-btn" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm rounded-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="font-label text-label-lg whitespace-nowrap">翻開目錄</span>
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">auto_stories</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATE 2 & 3 (EXPANDED): Open Book Container (TOC -> Worlds) -->
+          <div id="book-spread" hidden class="flex-1 book-height flex bg-band-sand border border-light-outline-variant rounded-lg p-gutter-sm sm:p-gutter-md shadow-md">
+            <div class="journal-perspective flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden relative">
+
+              <!-- 3D Page-Flip Transition Overlay -->
+              <div id="flip-overlay" hidden class="flip-sheet flip-sheet-right" aria-hidden="true">
+                <div class="flip-sheet-face bg-light-surface-bright border-l border-light-outline-variant p-gutter-xl flex flex-col justify-between shadow-md">
+                  <div class="border-b border-light-outline-variant pb-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-primary uppercase">TURNING PAGE</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">TASHA ARCHIVE</span>
+                  </div>
+                  <div class="flex-1 flex items-center justify-center opacity-40">
+                    <span class="font-display text-display-xl text-monogram-rose">T.</span>
+                  </div>
+                  <div class="border-t border-light-outline-variant pt-gutter-sm"></div>
+                </div>
+                <div class="flip-sheet-face flip-sheet-back bg-light-background border-r border-light-outline-variant p-gutter-xl flex flex-col justify-between shadow-md">
+                  <div class="border-b border-light-outline-variant pb-gutter-sm flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface-variant uppercase">WORLD DOSSIER</span>
+                    <span class="w-2 h-2 rounded-full bg-monogram-rose"></span>
+                  </div>
+                  <div class="flex-1"></div>
+                  <div class="border-t border-light-outline-variant pt-gutter-sm"></div>
+                </div>
+              </div>
+
+              <!-- STATE 2: Two-Page Table of Contents Spread -->
+              <section id="toc-left-page" aria-label="手札總覽序言" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-background flex flex-col justify-between gap-gutter-lg">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary uppercase">TABLE OF CONTENTS</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase">VOL. 2026</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-center gap-gutter-md">
+                  <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">世界觀目錄</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    這本手札收錄六個主要世界與獨立角色篇章，共 23 位角色。你可以從 01 依序閱讀，或直接點選右側索引中感興趣的世界觀，翻開對應的角色檔案與互動入口。
+                  </p>
+                </div>
+
+                <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-3 h-3 rounded-full bg-monogram-rose inline-block" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">6 WORLDS · 23 CHARACTERS</span>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">P. 01</span>
+                </div>
+              </section>
+
+              <section id="toc-right-page" aria-label="世界觀章節目錄" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl bg-light-surface-bright flex flex-col justify-between gap-gutter-lg page-flip-enter">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+                    <span class="font-label text-label-sm text-light-primary uppercase">CHAPTER INDEX · 章節索引</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">01 — 06</span>
+                  </div>
+
+                  <nav id="toc-chapter-list" aria-label="世界觀章節清單" class="flex flex-col divide-y divide-light-outline-variant"></nav>
+                </div>
+
+                <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">點選任一章節即可翻頁閱讀</span>
+                  <button type="button" data-open-world="01" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm rounded-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="font-label text-label-lg whitespace-nowrap">開始閱讀 01 ABO</span>
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">auto_stories</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- STATE 3: Left & Right World/Character Pages -->
+              <section id="world-left-page" hidden aria-label="世界觀扉頁" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-background flex flex-col justify-between gap-gutter-lg relative">
                 <div class="flex flex-col gap-gutter-md">
                   <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm gap-gutter-sm">
                     <span id="world-numeral" class="font-numeral text-numeral-md text-monogram-rose tabular-nums">01</span>
-                    <span id="world-tag" class="font-label text-label-sm text-light-on-surface-variant uppercase text-right">ABO / INSTINCT / RELATIONSHIP RULES</span>
+                    <span id="world-tag" class="font-label text-label-sm text-light-on-surface-variant uppercase text-right">WORLD DOSSIER</span>
                   </div>
 
-                  <h1 id="world-title" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">ABO WORLD</h1>
+                  <h2 id="world-title" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">ABO WORLD</h2>
 
                   <p id="world-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
 
-                  <!-- Pinned World Cover Visual -->
+                  <!-- Pinned World Cover Illustration -->
                   <div class="relative mt-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-sm">
                     <div class="w-16 h-4 bg-band-sand border border-light-outline-variant mx-auto -mt-gutter-md mb-gutter-xs rounded-sm opacity-90" aria-hidden="true"></div>
-                    <div id="world-media-wrap" class="aspect-[4/3] overflow-hidden rounded-sm bg-light-surface-dim"></div>
+                    <div class="aspect-[4/3] overflow-hidden rounded-sm bg-light-surface-dim">
+                      <img id="world-image" src="assets/01ABO.webp" alt="世界觀封面插圖" class="w-full h-full object-cover">
+                    </div>
                   </div>
 
-                  <!-- World Character Quick Index -->
+                  <!-- Quick Character Selector inside Current World -->
                   <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
                     <span class="font-label text-label-sm text-light-on-surface-variant uppercase">CHARACTER INDEX · 本冊角色目錄</span>
                     <div id="world-char-pills" class="flex flex-wrap gap-gutter-xs"></div>
                   </div>
                 </div>
 
-                <!-- Left Page Margin Notes -->
                 <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
                   <div class="flex items-center gap-gutter-sm">
                     <span class="w-3 h-3 rounded-full bg-monogram-rose inline-block" aria-hidden="true"></span>
-                    <span class="font-label text-label-sm text-light-on-surface-variant">TASHA ARCHIVE · 筆記本已翻開</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">TASHA ARCHIVE · 章節展開</span>
                   </div>
                   <span id="left-page-num" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">W. 01</span>
                 </div>
               </section>
 
-              <!-- Right Page: Flipped-Open Character Page -->
-              <section id="right-page" aria-label="角色手札頁面" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl bg-light-surface-bright flex flex-col justify-between gap-gutter-lg page-flip-enter">
+              <section id="right-page" hidden aria-label="角色手札頁面" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl bg-light-surface-bright flex flex-col justify-between gap-gutter-lg page-flip-enter">
                 <div class="flex flex-col gap-gutter-md">
-                  <!-- Top Header of Character Page -->
                   <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm gap-gutter-sm">
                     <span id="char-role" class="font-label text-label-sm text-light-primary uppercase"></span>
                     <span id="char-index" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0"></span>
                   </div>
 
-                  <!-- Portrait + Core Info Split -->
                   <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-start">
-                    <!-- Taped Character Portrait -->
                     <div class="sm:col-span-5">
                       <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xs shadow-sm sm:-rotate-1 hover:rotate-0 transition-transform duration-state-change ease-state-change">
                         <div id="char-media-wrap" class="aspect-[3/4] overflow-hidden rounded-sm bg-light-surface-dim"></div>
@@ -262,9 +432,8 @@
                       </div>
                     </div>
 
-                    <!-- Character Name, Quote & Tags -->
                     <div class="sm:col-span-7 flex flex-col gap-gutter-sm">
-                      <h2 id="char-name" class="font-headline text-headline-md text-light-on-surface text-balance"></h2>
+                      <h3 id="char-name" class="font-headline text-headline-md text-light-on-surface text-balance"></h3>
 
                       <blockquote class="bg-light-surface-container-low border-l-2 border-light-primary px-gutter-md py-gutter-sm rounded-r-sm">
                         <p id="char-quote" class="font-body text-body-md text-light-on-surface italic text-pretty"></p>
@@ -274,7 +443,6 @@
                     </div>
                   </div>
 
-                  <!-- Handwritten-style Journal Notes / Character Dossier -->
                   <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
                     <span class="font-label text-label-sm text-light-primary uppercase">CHARACTER DOSSIER · 角色檔案</span>
                     <div id="char-desc" class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant text-pretty"></div>
@@ -282,7 +450,6 @@
                   </div>
                 </div>
 
-                <!-- Right Page Footer: Flip Controls + Start Chat CTA -->
                 <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm flex-wrap">
                   <div class="flex items-center gap-gutter-sm">
                     <button type="button" id="prev-page-btn" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
@@ -302,8 +469,8 @@
             </div>
           </div>
 
-          <!-- Desktop Notebook Edge Index Tabs (01 - 06) -->
-          <aside aria-label="世界觀索引標籤" class="hidden lg:flex flex-col justify-center gap-gutter-sm -ml-gutter-xs z-10 py-gutter-xl" id="desktop-world-tabs"></aside>
+          <!-- Desktop Notebook Edge Index Tabs (Cover + TOC + 01 - 06) -->
+          <aside aria-label="世界觀索引標籤" class="hidden lg:flex flex-col justify-center gap-gutter-sm -ml-gutter-xs z-10 py-gutter-xl" id="desktop-index-tabs"></aside>
 
         </div>
       </div>
@@ -319,31 +486,7 @@
 
   </div>
 
-  <!-- Creator About Dialog -->
-  <dialog id="about-dialog" class="rounded-lg border border-light-outline-variant bg-light-background text-light-on-background p-0 max-w-xl w-[calc(100%-2rem)] shadow-xl">
-    <div class="p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
-        <span class="font-label text-label-sm text-light-primary uppercase">ABOUT THE CREATOR</span>
-        <form method="dialog">
-          <button type="submit" aria-label="關閉關於作者" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
-            <span class="material-symbols-outlined text-body-lg">close</span>
-          </button>
-        </form>
-      </div>
-      <h2 class="font-headline text-headline-md text-light-on-surface">我喜歡讓角色自己把事情弄複雜</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant">這裡收藏我創作的 AI 對話角色，以及他們各自所在的世界。對我來說，角色不是一張寫完就結束的設定表，而是一個會在對話裡持續生長的入口。</p>
-      <p class="font-body text-body-md text-light-on-surface-variant">有些故事從信息素、契約與失控的慾望開始，有些故事藏在邊境村莊的日常、城市公寓的鄰居關係，或一次跨越前世今生的相遇之中。玩家的每個選擇，都可能讓角色露出原本藏好的脾氣、偏見、依賴與溫柔，也讓一段關係走向最初沒有寫下的地方。</p>
-      <div class="pt-gutter-sm flex justify-end">
-        <form method="dialog">
-          <button type="submit" class="inline-flex items-center gap-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm rounded-sm hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
-            回到手札
-          </button>
-        </form>
-      </div>
-    </div>
-  </dialog>
-
-  <script src="worlds-data.js?v=20261228"></script>
-  <script src="app.js?v=20261228"></script>
+  <script src="worlds-data.js?v=20261228-2"></script>
+  <script src="app.js?v=20261228-2"></script>
 </body>
 </html>
