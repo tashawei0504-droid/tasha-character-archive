@@ -198,15 +198,20 @@
     }
     .book-shell-shadow {
       box-shadow:
-        0 24px 48px -14px rgba(29, 28, 22, 0.24),
-        0 10px 20px -8px rgba(29, 28, 22, 0.14),
-        0 2px 5px rgba(29, 28, 22, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        0 3px 0 0 #E2DBD0,
+        0 5px 0 0 #C9BCB8,
+        0 8px 0 0 #EAE3D7,
+        0 10px 0 0 #B8A5A2,
+        0 13px 0 0 #CFC5B7,
+        0 26px 48px -10px rgba(29, 28, 22, 0.34),
+        0 16px 24px -6px rgba(29, 28, 22, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
     .book-spread-pages {
       box-shadow:
-        inset 0 0 0 1px rgba(29, 28, 22, 0.04),
-        0 2px 8px rgba(29, 28, 22, 0.06);
+        inset 12px 0 20px -14px rgba(29, 28, 22, 0.18),
+        inset -12px 0 20px -14px rgba(29, 28, 22, 0.18),
+        0 2px 10px rgba(29, 28, 22, 0.10);
     }
     @media (min-width: 1024px) {
       .book-spread-pages::after {
@@ -215,18 +220,20 @@
         top: 0;
         bottom: 0;
         left: 50%;
-        width: 48px;
+        width: 88px;
         transform: translateX(-50%);
         pointer-events: none;
         z-index: 15;
         background: linear-gradient(
           to right,
           rgba(29, 28, 22, 0) 0%,
-          rgba(29, 28, 22, 0.045) 26%,
-          rgba(29, 28, 22, 0.13) 47%,
-          rgba(29, 28, 22, 0.22) 50%,
-          rgba(29, 28, 22, 0.11) 53%,
-          rgba(29, 28, 22, 0.04) 74%,
+          rgba(29, 28, 22, 0.04) 18%,
+          rgba(29, 28, 22, 0.11) 36%,
+          rgba(29, 28, 22, 0.24) 47%,
+          rgba(29, 28, 22, 0.36) 50%,
+          rgba(29, 28, 22, 0.22) 53%,
+          rgba(29, 28, 22, 0.10) 64%,
+          rgba(29, 28, 22, 0.035) 82%,
           rgba(29, 28, 22, 0) 100%
         );
       }
