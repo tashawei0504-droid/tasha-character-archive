@@ -315,10 +315,11 @@
         const v = document.createElement('video');
         v.src = item.src;
         v.muted = true;
+        v.autoplay = true;
         v.loop = true;
         v.playsInline = true;
         v.controls = true;
-        v.preload = 'none';
+        v.preload = 'metadata';
         v.setAttribute('aria-label', item.label || item.caption);
         v.className = 'w-full aspect-[3/4] object-cover rounded-sm border border-light-outline-variant bg-light-inverse-surface';
         const cap = document.createElement('figcaption');
@@ -327,6 +328,7 @@
         fig.appendChild(v);
         fig.appendChild(cap);
         el.charGallery.appendChild(fig);
+        v.play().catch(() => {});
       });
     } else {
       el.charGallery.hidden = true;

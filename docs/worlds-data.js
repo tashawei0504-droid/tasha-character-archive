@@ -798,6 +798,11 @@ window.ARCHIVE_WORLDS = [
             "label": "前往 WHIF",
             "href": "https://whif.io/characters/3edf74f1-5108-4f67-a5ba-9b57a3b85228",
             "variant": "primary"
+          },
+          {
+            "label": "前往鴨答",
+            "href": "https://caveduck.io/zh-hant/share/characters/03a9efbf-236d-4006-b292-21d3aec4e47c?_share_hash=",
+            "variant": "secondary"
           }
         ],
         "gallery": [],
