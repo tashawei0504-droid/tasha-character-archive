@@ -196,6 +196,41 @@
     .book-height {
       min-height: 700px;
     }
+    .book-shell-shadow {
+      box-shadow:
+        0 24px 48px -14px rgba(29, 28, 22, 0.24),
+        0 10px 20px -8px rgba(29, 28, 22, 0.14),
+        0 2px 5px rgba(29, 28, 22, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .book-spread-pages {
+      box-shadow:
+        inset 0 0 0 1px rgba(29, 28, 22, 0.04),
+        0 2px 8px rgba(29, 28, 22, 0.06);
+    }
+    @media (min-width: 1024px) {
+      .book-spread-pages::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 48px;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 15;
+        background: linear-gradient(
+          to right,
+          rgba(29, 28, 22, 0) 0%,
+          rgba(29, 28, 22, 0.045) 26%,
+          rgba(29, 28, 22, 0.13) 47%,
+          rgba(29, 28, 22, 0.22) 50%,
+          rgba(29, 28, 22, 0.11) 53%,
+          rgba(29, 28, 22, 0.04) 74%,
+          rgba(29, 28, 22, 0) 100%
+        );
+      }
+    }
     .cover-monogram {
       font-size: 9.5rem;
       line-height: 1;
@@ -285,7 +320,7 @@
         <div class="relative flex items-stretch justify-center">
 
           <!-- STATE 1 (DEFAULT): Closed Hardcover Author Intro Cover -->
-          <div id="book-cover" class="w-full max-w-4xl book-height bg-band-sand border border-light-outline-variant rounded-r-lg rounded-l-sm shadow-md flex overflow-hidden page-flip-enter">
+          <div id="book-cover" class="w-full max-w-4xl book-height book-shell-shadow bg-band-sand border border-light-outline-variant rounded-r-lg rounded-l-sm flex overflow-hidden page-flip-enter">
             <div class="w-8 sm:w-10 bg-band-teal text-on-band-teal flex flex-col items-center justify-between py-gutter-xl border-r border-kingdom-gold/40 shrink-0" aria-hidden="true">
               <span class="w-4 h-px bg-kingdom-gold/60"></span>
               <span class="font-label text-label-sm text-kingdom-gold tracking-widest uppercase [writing-mode:vertical-rl]">TASHA ARCHIVE</span>
@@ -325,8 +360,8 @@
           </div>
 
           <!-- STATE 2 & 3 (EXPANDED): Open Book Container (TOC -> Worlds) -->
-          <div id="book-spread" hidden class="flex-1 book-height flex bg-band-sand border border-light-outline-variant rounded-lg p-gutter-sm sm:p-gutter-md shadow-md">
-            <div class="journal-perspective flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden relative">
+          <div id="book-spread" hidden class="flex-1 book-height book-shell-shadow flex bg-band-sand border border-light-outline-variant rounded-lg p-gutter-sm sm:p-gutter-md">
+            <div class="journal-perspective book-spread-pages flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden relative">
 
               <!-- 3D Page-Flip Transition Overlay -->
               <div id="flip-overlay" hidden class="flip-sheet flip-sheet-right" aria-hidden="true">
