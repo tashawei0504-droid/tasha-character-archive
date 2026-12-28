@@ -194,7 +194,18 @@
       100% { opacity: 1; }
     }
     .book-height {
-      min-height: 700px;
+      min-height: 740px;
+    }
+    @media (min-width: 1024px) {
+      .book-height {
+        height: 740px;
+      }
+      .page-body-scroll {
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(135, 114, 116, 0.35) transparent;
+      }
     }
     .book-shell-shadow {
       box-shadow:
@@ -435,8 +446,8 @@
               </section>
 
               <!-- STATE 3: Left & Right World/Character Pages -->
-              <section id="world-left-page" hidden aria-label="世界觀扉頁" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-background flex flex-col justify-between gap-gutter-lg relative">
-                <div class="flex flex-col gap-gutter-md">
+              <section id="world-left-page" hidden aria-label="世界觀扉頁" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-background flex flex-col justify-between gap-gutter-lg relative min-h-0">
+                <div class="flex flex-col gap-gutter-md page-body-scroll pr-gutter-xs">
                   <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm gap-gutter-sm">
                     <span id="world-numeral" class="font-numeral text-numeral-md text-monogram-rose tabular-nums">01</span>
                     <span id="world-tag" class="font-label text-label-sm text-light-on-surface-variant uppercase text-right">WORLD DOSSIER</span>
@@ -470,8 +481,8 @@
                 </div>
               </section>
 
-              <section id="right-page" hidden aria-label="角色手札頁面" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl bg-light-surface-bright flex flex-col justify-between gap-gutter-lg page-flip-enter">
-                <div class="flex flex-col gap-gutter-md">
+              <section id="right-page" hidden aria-label="角色手札頁面" class="lg:col-span-6 p-gutter-lg sm:p-gutter-xl bg-light-surface-bright flex flex-col justify-between gap-gutter-lg page-flip-enter min-h-0">
+                <div class="flex flex-col gap-gutter-md page-body-scroll pr-gutter-xs">
                   <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm gap-gutter-sm">
                     <span id="char-role" class="font-label text-label-sm text-light-primary uppercase"></span>
                     <span id="char-index" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0"></span>
