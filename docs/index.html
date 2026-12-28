@@ -201,6 +201,21 @@
     .cover-monogram {
       font-size: 9.5rem;
       line-height: 1;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), color 220ms ease, text-shadow 280ms ease;
+    }
+    .cover-monogram:hover {
+      color: #963F4F;
+      text-shadow: 0 10px 24px rgba(150, 63, 79, 0.22);
+      animation: monogramBounce 620ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes monogramBounce {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      35% { transform: translateY(-14px) scale(1.08) rotate(-4deg); }
+      60% { transform: translateY(3px) scale(0.97) rotate(2deg); }
+      80% { transform: translateY(-5px) scale(1.03) rotate(-1deg); }
+      100% { transform: translateY(-2px) scale(1.04) rotate(0deg); }
     }
     @media (max-width: 1023px) {
       .book-height {
