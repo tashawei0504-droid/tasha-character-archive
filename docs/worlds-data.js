@@ -226,7 +226,8 @@ window.ARCHIVE_WORLDS = [
         "cardBadge": "ABO · 18+",
         "cardStyle": "object-position:45% 0%"
       }
-    ]
+    ],
+    "coverImage": "assets/01ABO.webp"
   },
   {
     "id": "lite-village",
@@ -432,7 +433,8 @@ window.ARCHIVE_WORLDS = [
         "cardBadge": "奇幻 · 18+",
         "cardStyle": "object-position:50% 0%"
       }
-    ]
+    ],
+    "coverImage": "assets/02LITER.webp"
   },
   {
     "id": "blue-sky",
@@ -580,7 +582,8 @@ window.ARCHIVE_WORLDS = [
         "cardBadge": "年上教練 · 18+",
         "cardStyle": "object-position:50% 10%"
       }
-    ]
+    ],
+    "coverImage": "assets/03BLUESKY.webp"
   },
   {
     "id": "drama-love-life",
@@ -656,7 +659,8 @@ window.ARCHIVE_WORLDS = [
         "cardBadge": "多人 · 18+",
         "cardStyle": "object-position:50% 0%"
       }
-    ]
+    ],
+    "coverImage": "assets/04DRAMA.webp"
   },
   {
     "id": "encounter",
@@ -764,7 +768,8 @@ window.ARCHIVE_WORLDS = [
         "cardBadge": "前世今生 · 18+",
         "cardStyle": "object-position:50% 40%"
       }
-    ]
+    ],
+    "coverImage": "assets/05MEET.webp"
   },
   {
     "id": "standalone",
@@ -844,6 +849,7 @@ window.ARCHIVE_WORLDS = [
         "cardBadge": "魅魔生存 · 18+",
         "cardStyle": "object-position:50% 0%"
       }
-    ]
+    ],
+    "coverImage": "assets/06NOWORLD.jpg"
   }
 ];
